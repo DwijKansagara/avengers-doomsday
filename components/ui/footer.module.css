@@ -53,6 +53,30 @@
   --engagement-button-ink: #001d12;
 }
 
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hairlineBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 52px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 156, 0.24);
+  background: rgba(4, 20, 15, 0.55);
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.hairlineHub {
+  width: 56px;
+  height: 44px;
+}
+
 .inner {
   position: relative;
   display: grid;

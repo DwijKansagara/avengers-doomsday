@@ -1,6 +1,7 @@
 "use client";
 
 import { createElement, useRef } from "react";
+import { Hub } from "@lucasmarkes/hairline/react";
 import { signals } from "@/lib/signals";
 import { useRaf } from "@/lib/useRaf";
 import styles from "./footer.module.css";
@@ -49,10 +50,17 @@ export default function SiteFooter() {
         {createElement("dwij-engagement", { site: "doomsday", compact: "" })}
         <div className={styles.inner}>
           <div className={styles.brand}>
-            <span className={styles.mark}>
-              Doomsday<span>.</span>
-            </span>
-            <span className={styles.tag}>A scroll-driven cinematic concept experience.</span>
+            <div className={styles.brandRow}>
+              <span className={styles.hairlineBox} aria-hidden="true">
+                <Hub theme="dark" intensity={0.65} className={styles.hairlineHub} />
+              </span>
+              <div>
+                <span className={styles.mark}>
+                  Doomsday<span>.</span>
+                </span>
+                <span className={styles.tag}>A scroll-driven cinematic concept experience.</span>
+              </div>
+            </div>
           </div>
 
           <nav>
