@@ -31,7 +31,7 @@ export default function LegalPage({
   };
   return (
     <main className={styles.page}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
         <a href="/">Experience</a><span aria-hidden="true"> / </span><span aria-current="page">{title}</span>
       </nav>
