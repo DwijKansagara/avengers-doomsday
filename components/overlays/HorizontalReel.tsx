@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { bindMutedVideo, clamp01, smoothstep } from "@/lib/math";
 import { signals } from "@/lib/signals";
 import { useRaf } from "@/lib/useRaf";
 import styles from "./reel.module.css";
@@ -39,11 +40,6 @@ const SCENES: Scene[] = [
   { n: "04", slug: "mystique", timecode: "00:11:20:16", accent: "#9dffd6" },
 ];
 
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = clamp01((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
 
 export default function HorizontalReel() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -146,11 +142,9 @@ export default function HorizontalReel() {
                 <div className={styles.screen}>
                   <video
                     ref={(el) => {
-                      if (el) {
-                        el.muted = true;
-                        el.playsInline = true;
-                      }
-                      videoRefs.current[i] = el;
+                      bindMutedVideo(el, (node) => {
+                        videoRefs.current[i] = node;
+                      });
                     }}
                     className={styles.video}
                     src={`/videos/char-${s.slug}.mp4`}

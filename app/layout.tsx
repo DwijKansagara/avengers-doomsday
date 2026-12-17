@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Chakra_Petch } from "next/font/google";
 import Script from "next/script";
+import ReactScanDev from "@/components/dev/ReactScanDev";
 import "./globals.css";
 
 // Impact display face for the giant titles.
@@ -77,6 +78,7 @@ export default function RootLayout({
       {/* suppressHydrationWarning: browser extensions (e.g. Grammarly) inject
           attributes on <body> before React hydrates — harmless, not our markup. */}
       <body suppressHydrationWarning>
+        {process.env.NODE_ENV === "development" ? <ReactScanDev /> : null}
         {children}
         <Script
           src="https://dwij-signal.vercel.app/engagement-widget.js?v=20261008-1"

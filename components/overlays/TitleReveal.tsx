@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { bindMutedVideo, clamp01, smoothstep } from "@/lib/math";
 import { signals } from "@/lib/signals";
 import { ASSETS } from "@/lib/constants";
 import { useRaf } from "@/lib/useRaf";
@@ -14,11 +15,7 @@ import styles from "./title.module.css";
  * player. It fades in as the timeline artwork exits; playback is gated to the
  * section so it never restarts or flickers. Swap ASSETS.titleVideo to change it.
  */
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = clamp01((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
+
 
 export default function TitleReveal() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -57,11 +54,9 @@ export default function TitleReveal() {
     <div className="title-layer" ref={layerRef} style={{ opacity: 0, visibility: "hidden" }} aria-hidden>
       <video
         ref={(el) => {
-          if (el) {
-            el.muted = true;
-            el.playsInline = true;
-          }
-          videoRef.current = el;
+          bindMutedVideo(el, (node) => {
+            videoRef.current = node;
+          });
         }}
         className={styles.video}
         src={ASSETS.titleVideo}

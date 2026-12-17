@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { smoothstep } from "@/lib/math";
 import { signals } from "@/lib/signals";
 import { TIMELINE_UNITS } from "@/lib/constants";
 import { useRaf } from "@/lib/useRaf";
@@ -44,11 +45,6 @@ const BEATS: Beat[] = [
   { id: "thunder", lines: ["THE GOD OF THUNDER"], startU: 35.8, endU: 36.8, variant: "metallic" },
   { id: "cap", lines: ["THE FIRST", "AVENGER RETURNS"], startU: 37.5, endU: 38.35, variant: "rise" },
 ];
-
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
 
 export default function CinematicText() {
   const refs = useRef<(HTMLDivElement | null)[]>([]);

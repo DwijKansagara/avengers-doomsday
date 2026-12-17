@@ -61,8 +61,3 @@ float fbm(vec3 p){
   return f;
 }
 `;
-
-export const GLSL_ROT = /* glsl */ `
-mat2 rot2(float a){ float s=sin(a),c=cos(a); return mat2(c,-s,s,c); }
-float hash11(float p){ p=fract(p*0.1031); p*=p+33.33; p*=p+p; return fract(p); }
-`;

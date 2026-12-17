@@ -7,7 +7,7 @@
  */
 
 /** Cinematic palette — pure black voids, toxic Doom greens, metallic highlights. */
-export const COLORS = {
+const COLORS = {
   black: "#000000",
   graphite: "#07090b",
   ink: "#04140f",
@@ -21,7 +21,7 @@ export const COLORS = {
   silver: "#aebbb5",
 } as const;
 
-export const HEX = {
+const HEX = {
   green: 0x00ff9c,
   greenDeep: 0x00b473,
   greenDark: 0x083b2a,
@@ -90,7 +90,7 @@ export const SCROLL = {
  * scroll-positioned cue (e.g. the cinematic text beats) locked to its moment
  * even as sections are added.
  */
-export const SCROLL_VH_TOTAL = Object.values(SCROLL).reduce((a, b) => a + b, 0);
+const SCROLL_VH_TOTAL = Object.values(SCROLL).reduce((a, b) => a + b, 0);
 export const TIMELINE_UNITS = SCROLL_VH_TOTAL / 100;
 
 export type Phase = "loading" | "intro" | "hero";

@@ -31,5 +31,3 @@ export const useExperience = create<ExperienceState>((set) => ({
   start: () => set({ started: true }),
   setReduceMotion: (reduceMotion) => set({ reduceMotion }),
 }));
-
-export const experience = useExperience;

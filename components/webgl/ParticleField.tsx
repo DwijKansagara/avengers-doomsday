@@ -14,7 +14,7 @@ import { signals } from "@/lib/signals";
  * Everything animates on the GPU (simplex curl + mouse repulsion), so tens of
  * thousands of points cost almost nothing on the CPU side.
  */
-export type FieldMode = "dust" | "ember";
+type FieldMode = "dust" | "ember";
 
 interface Props {
   count?: number;

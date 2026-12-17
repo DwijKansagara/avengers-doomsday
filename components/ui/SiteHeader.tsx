@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { clamp01, smoothstep } from "@/lib/math";
 import { signals } from "@/lib/signals";
 import { useRaf } from "@/lib/useRaf";
 import styles from "./ui.module.css";
@@ -11,12 +12,6 @@ const NAV = [
   ["Story", "#story"],
   ["Timeline", "#timeline"],
 ] as const;
-
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = clamp01((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
 
 /**
  * The website header + navigation. It doesn't exist during the Marvel intro —

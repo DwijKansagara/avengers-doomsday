@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { bindMutedVideo, clamp01, lerp, smoothstep } from "@/lib/math";
 import { signals } from "@/lib/signals";
 import { useRaf } from "@/lib/useRaf";
 import styles from "./orbit.module.css";
@@ -58,12 +59,6 @@ const CHARACTERS: Character[] = [
 ];
 
 const TAU = Math.PI * 2;
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = clamp01((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
 
 export default function CharacterOrbit() {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -146,11 +141,9 @@ export default function CharacterOrbit() {
         >
           <video
             ref={(el) => {
-              if (el) {
-                el.muted = true;
-                el.playsInline = true;
-              }
-              videoRefs.current[i] = el;
+              bindMutedVideo(el, (node) => {
+                videoRefs.current[i] = node;
+              });
             }}
             className={styles.video}
             src={`/videos/char-${c.slug}.mp4`}

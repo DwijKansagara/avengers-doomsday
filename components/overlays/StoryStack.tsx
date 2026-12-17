@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { clamp01, smoothstep } from "@/lib/math";
 import { signals } from "@/lib/signals";
 import { useRaf } from "@/lib/useRaf";
 import styles from "./story.module.css";
@@ -101,14 +102,9 @@ const CHAPTERS: Panel[] = [
   },
 ];
 
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const easeOutCubic = (x: number) => 1 - Math.pow(1 - x, 3);
 const easeInOutCubic = (x: number) =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = clamp01((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
 
 const cssVars = (c: Panel) =>
   ({

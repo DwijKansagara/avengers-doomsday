@@ -6,7 +6,7 @@
  * — instead of React/zustand state — means zero re-renders in the hot path.
  * GSAP tweens write directly onto this object; the WebGL scene reads from it.
  */
-export interface Signals {
+interface Signals {
   time: number;
   // Pointer — smoothed (-1..1) and raw target (-1..1)
   mx: number;
@@ -93,7 +93,7 @@ export type StrikeDetail = {
 };
 
 /** Decoupled event bus so lightning / sparks / camera all react to one strike. */
-export const bus =
+const bus =
   typeof EventTarget !== "undefined" ? new EventTarget() : null;
 
 /** Fire a lightning strike everything else can subscribe to. */
@@ -114,9 +114,6 @@ export function onStrike(fn: (d: StrikeDetail) => void) {
 }
 
 /** Generic one-shot cue bus (detonation, portal, reveal, shatter …). */
-export function emitCue(name: string, detail?: unknown) {
-  bus?.dispatchEvent(new CustomEvent(name, { detail }));
-}
 export function onCue(name: string, fn: (detail: unknown) => void) {
   if (!bus) return () => {};
   const handler = (e: Event) => fn((e as CustomEvent).detail);

@@ -9,7 +9,7 @@ import { ASSETS } from "./constants";
  * `currentTime` (all-intra encoding makes every seek instant).
  */
 
-export const VIDEO_META = {
+const VIDEO_META = {
   marvel: { src: ASSETS.marvelVideo, poster: ASSETS.marvelPoster, aspect: 1180 / 490 },
   hero: { src: ASSETS.heroVideo, poster: ASSETS.heroPoster, aspect: 1770 / 742 },
   finale: { src: ASSETS.finaleVideo, poster: ASSETS.finalePoster, aspect: 1180 / 486 },

@@ -2,6 +2,7 @@
 
 import { createElement, useRef } from "react";
 import { Hub } from "@lucasmarkes/hairline/react";
+import { clamp01, smoothstep } from "@/lib/math";
 import { signals } from "@/lib/signals";
 import { useRaf } from "@/lib/useRaf";
 import styles from "./footer.module.css";
@@ -10,12 +11,6 @@ import styles from "./footer.module.css";
  * The closing footer — rises from the bottom after the title reveal, driven by
  * `signals.footer`. Minimal + elegant, in the same dark-green cinematic language.
  */
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = clamp01((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
-
 const NAV = [["Overview", "#overview"], ["Characters", "#heroes"], ["Story", "#story"], ["Timeline", "#timeline"]] as const;
 const LEGAL = [
   ["Privacy", "/privacy.html"],

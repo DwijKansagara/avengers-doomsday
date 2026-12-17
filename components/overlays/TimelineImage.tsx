@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { clamp01, smoothstep } from "@/lib/math";
 import { signals } from "@/lib/signals";
 import { ASSETS } from "@/lib/constants";
 import { useRaf } from "@/lib/useRaf";
@@ -16,11 +17,7 @@ import styles from "./timeline.module.css";
  * while the artwork travels behind it. Fades in from the battle, out into the
  * title reveal. Swap ASSETS.timelineImg to change the artwork.
  */
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = clamp01((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
+
 
 const IMG_ASPECT = 3354 / 700; // tall
 
